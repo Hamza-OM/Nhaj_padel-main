@@ -21,20 +21,9 @@ A full-stack web application for managing padel court bookings, featuring an **A
 
 ---
 
-## 🔐 Admin Dashboard Credentials
+## 🔐 Admin Dashboard
 
-| Field | Value |
-|---|---|
-| Email | `admin@padel.com` |
-| Password | `Demo-5e977ff12f8c` |
-
-This account is created by the database seeder (`php artisan migrate --seed`) with
-a properly hashed password — logging in calls `POST /api/admin/login`, which the
-backend verifies against that hash and, on success, issues a Sanctum session token.
-That token (not a login-screen check, and not any secret baked into the frontend
-build) is what every `/api/admin/*` request is actually authorized by. Change
-`ADMIN_EMAIL` / `ADMIN_PASSWORD` in `laravel-backend/.env` before deploying this
-anywhere beyond local dev.
+The admin account is created by the database seeder (`php artisan migrate --seed`) from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `laravel-backend/.env`. Set strong values there before deploying anywhere beyond local dev; credentials are intentionally not documented in this repository.
 
 ---
 
@@ -78,7 +67,7 @@ npm run dev
 The app runs on **http://localhost:5173**.  
 `vite.config.ts` proxies all `/api/*` requests to `http://127.0.0.1:8000`, so no CORS issues during development.
 
-Nothing else to configure — `/admin` is ready to use with the seeded credentials above.
+Nothing else to configure — `/admin` is ready to use with the seeded admin account.
 
 > **Note on `npm install`'s "2 high severity vulnerabilities" warning**: this is
 > `react-router-dom`'s [GHSA-qwww-vcr4-c8h2](https://github.com/advisories/GHSA-qwww-vcr4-c8h2),
